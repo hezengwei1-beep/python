@@ -1,0 +1,82 @@
+{:journals-directory "02_Daily Notes"
+ :pages-directory "."
+ :preferred-format :markdown
+ :preferred-workflow :now
+ :default-home {:page "00_HOME/Index"}
+ 
+ ;; 编辑器设置
+ :editor/command-trigger ":"
+ :editor/auto-save-timeout 2000
+ :editor/block-format-on-save? true
+ :editor/block-trigger ":"
+ :editor/block-hidden-properties ["created-at" "updated-at"]
+ :editor/block-ref-left-padding-length 1
+ :editor/block-ref-right-padding-length 1
+ :editor/block-separator ", "
+ :editor/date-picker-first-day-of-week 1
+ :editor/delete-empty-blocks-on-backspace? true
+ :editor/delete-file-confirmation? true
+ 
+ ;; UI 设置
+ :ui/enable-tooltip? true
+ :ui/show-brackets? true
+ :ui/show-full-blocks? false
+ :ui/sidebar-open? true
+ :ui/theme :light
+ :ui/custom-css-theme "custom.css"
+ 
+ ;; 搜索和查询
+ :search/default-filter ""
+ :search/result-transform nil
+ :search/white-list-pages []
+ :search/black-list-pages []
+ 
+ ;; 文件设置
+ :file/name-format :triple-lowbar
+ :file/name-format-options {:format :triple-lowbar
+                            :separator "_"}
+ 
+ ;; 功能开关
+ :feature/enable-block-timestamps? true
+ :feature/enable-journals? true
+ :feature/enable-flashcards? true
+ :feature/enable-timetracking? true
+ :feature/enable-encryption? false
+ :feature/enable-git-auto-commit? true
+ :feature/enable-git-auto-push? false
+ 
+ ;; 快捷键设置（核心快捷键）
+ :shortcuts/editor/new-block "mod+enter"
+ :shortcuts/editor/indent "tab"
+ :shortcuts/editor/outdent "shift+tab"
+ :shortcuts/editor/bold "mod+b"
+ :shortcuts/editor/italics "mod+i"
+ :shortcuts/editor/highlight "mod+shift+h"
+ :shortcuts/editor/undo "mod+z"
+ :shortcuts/editor/redo "mod+shift+z"
+ :shortcuts/editor/cycle-todo "mod+enter"
+ :shortcuts/editor/move-block-up "mod+shift+up"
+ :shortcuts/editor/move-block-down "mod+shift+down"
+ :shortcuts/editor/insert-link "mod+l"
+ :shortcuts/editor/insert-page-reference "mod+shift+["
+ :shortcuts/editor/insert-block-reference "mod+shift+9"
+ :shortcuts/editor/insert-tag "mod+shift+t"
+ :shortcuts/editor/insert-template "mod+shift+<"
+ :shortcuts/editor/insert-math "mod+shift+m"
+ :shortcuts/editor/insert-code "mod+shift+`"
+ :shortcuts/editor/insert-embed "mod+shift+e"
+ :shortcuts/editor/insert-image "mod+shift+i"
+ :shortcuts/editor/insert-drawing "mod+shift+d"
+ :shortcuts/editor/insert-audio "mod+shift+a"
+ :shortcuts/editor/insert-video "mod+shift+v"
+ :shortcuts/editor/insert-file "mod+shift+f"
+ :shortcuts/editor/insert-emoji "mod+shift+;"
+ :shortcuts/editor/insert-date "mod+shift+d"
+ :shortcuts/editor/insert-timestamp "mod+shift+."
+ :shortcuts/editor/follow-link "mod+o"
+ :shortcuts/editor/open-link-in-sidebar "mod+shift+o"
+ 
+ ;; 性能优化
+ :performance/disable-timetracking? false
+ :performance/disable-flashcards? false
+}

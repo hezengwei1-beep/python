@@ -1,0 +1,97 @@
+# 网易邮箱大师邮件管理工具配置文件
+
+# 网易邮箱大师数据设置
+email_client:
+  # 网易邮箱大师数据目录
+  # macOS: ~/Library/Containers/com.netease.macmail/Data/Library/Application Support/data
+  data_directory: "~/Library/Containers/com.netease.macmail/Data/Library/Application Support/data"
+
+  # 是否启用缓存
+  cache_enabled: true
+
+  # 缓存目录
+  cache_directory: "./data/emails"
+
+  # 缓存过期时间（秒）
+  cache_expire_time: 3600
+
+# 文件夹设置
+folders:
+  # 默认文件夹名称
+  default_folder: "inbox"
+
+  # 是否自动同步文件夹结构
+  auto_sync: true
+
+  # 同步间隔（秒）
+  sync_interval: 300
+
+  # 忽略的文件夹列表
+  ignored_folders:
+    - "垃圾邮件"
+    - "废纸篓"
+    - "草稿箱"
+
+# 搜索设置
+search:
+  # 最大搜索结果数量
+  max_results: 1000
+
+  # 默认每页数量
+  default_page_size: 50
+
+  # 搜索超时时间（秒）
+  timeout: 30
+
+  # 是否区分大小写
+  case_sensitive: false
+
+# 邮件显示设置
+display:
+  # 每页显示邮件数量
+  page_size: 25
+
+  # 日期格式
+  date_format: "%Y-%m-%d %H:%M"
+
+  # 是否显示邮件预览
+  show_preview: true
+
+  # 预览长度
+  preview_length: 100
+
+# 日志设置
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+
+  # 日志文件路径
+  file: "./logs/email_manager.log"
+
+  # 日志文件大小限制（字节）
+  max_file_size: 10485760
+
+  # 保留的日志文件数量
+  backup_count: 5
+
+# 导出设置
+export:
+  # 默认导出目录
+  export_directory: "./exports"
+
+  # 导出格式选项: csv, json, txt, eml
+  default_format: "csv"
+
+  # 导出编码
+  encoding: "utf-8"
+
+# 界面设置
+ui:
+  # 主题: light, dark, auto
+  theme: "auto"
+
+  # 语言: zh, en
+  language: "zh"
+
+  # 是否启用颜色输出
+  colors: true

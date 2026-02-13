@@ -1,0 +1,147 @@
+name: PGS Daily Sync
+
+on:
+  schedule:
+    # 每日 07:25 UTC (15:25 CST)
+    - cron: "25 7 * * *"
+    # 每日 22:25 UTC (06:25 CST)
+    - cron: "25 22 * * *"
+    # 每周六 02:00 UTC (10:00 CST)
+    - cron: "0 2 * * 6"
+  workflow_dispatch: # 允许手动触发
+
+jobs:
+  today-sync:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' && github.event.schedule == '25 7 * * *'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run today sync
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          BITABLE_APP_TOKEN: ${{ secrets.BITABLE_APP_TOKEN }}
+          TABLE_TASKS: ${{ secrets.TABLE_TASKS }}
+          VIEW_TODAY: ${{ secrets.VIEW_TODAY }}
+          TABLE_LOGS: ${{ secrets.TABLE_LOGS }}
+        run: python scripts/today_sync.py
+
+  sync-back-done:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' && github.event.schedule == '25 22 * * *'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run sync back done
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          BITABLE_APP_TOKEN: ${{ secrets.BITABLE_APP_TOKEN }}
+          TABLE_TASKS: ${{ secrets.TABLE_TASKS }}
+          TABLE_LOGS: ${{ secrets.TABLE_LOGS }}
+        run: python scripts/sync_back_done.py
+
+  health-weekly:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' && github.event.schedule == '0 2 * * 6'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run health weekly
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          BITABLE_APP_TOKEN: ${{ secrets.BITABLE_APP_TOKEN }}
+          TABLE_HEALTH: ${{ secrets.TABLE_HEALTH }}
+          TABLE_LOGS: ${{ secrets.TABLE_LOGS }}
+        run: python scripts/health_weekly.py
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: health-reports
+          path: reports/
+          retention-days: 30
+
+  manual-sync:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run today sync
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          BITABLE_APP_TOKEN: ${{ secrets.BITABLE_APP_TOKEN }}
+          TABLE_TASKS: ${{ secrets.TABLE_TASKS }}
+          VIEW_TODAY: ${{ secrets.VIEW_TODAY }}
+          TABLE_LOGS: ${{ secrets.TABLE_LOGS }}
+        run: python scripts/today_sync.py
+
+      - name: Run sync back done
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          BITABLE_APP_TOKEN: ${{ secrets.BITABLE_APP_TOKEN }}
+          TABLE_TASKS: ${{ secrets.TABLE_TASKS }}
+          TABLE_LOGS: ${{ secrets.TABLE_LOGS }}
+        run: python scripts/sync_back_done.py
+
+      - name: Run health weekly
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          BITABLE_APP_TOKEN: ${{ secrets.BITABLE_APP_TOKEN }}
+          TABLE_HEALTH: ${{ secrets.TABLE_HEALTH }}
+          TABLE_LOGS: ${{ secrets.TABLE_LOGS }}
+        run: python scripts/health_weekly.py
+
+
+

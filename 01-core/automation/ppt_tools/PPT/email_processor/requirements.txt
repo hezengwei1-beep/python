@@ -1,0 +1,17 @@
+# 邮件处理系统依赖清单
+
+# Anthropic Claude API SDK
+anthropic>=0.18.0
+
+# 环境变量管理
+python-dotenv>=1.0.0
+
+# YAML 配置文件解析
+pyyaml>=6.0
+
+# 日期时间处理
+python-dateutil>=2.8.2
+
+# 可选：用于测试
+pytest>=7.0.0
+pytest-cov>=4.0.0

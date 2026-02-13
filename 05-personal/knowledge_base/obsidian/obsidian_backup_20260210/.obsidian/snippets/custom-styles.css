@@ -1,0 +1,99 @@
+/* 自定义样式片段 - 优化 Obsidian 外观 */
+
+/* 优化代码块样式 */
+.markdown-source-view.mod-cm6 .cm-scroller {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* 优化表格样式 */
+.markdown-preview-view table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+.markdown-preview-view table th,
+.markdown-preview-view table td {
+  border: 1px solid var(--background-modifier-border);
+  padding: 0.5em;
+}
+
+.markdown-preview-view table th {
+  background-color: var(--background-modifier-border);
+  font-weight: 600;
+}
+
+/* 优化引用块样式 */
+.markdown-preview-view blockquote {
+  border-left: 4px solid var(--interactive-accent);
+  padding-left: 1em;
+  margin: 1em 0;
+  color: var(--text-muted);
+}
+
+/* 优化任务列表样式 */
+.markdown-preview-view .task-list-item-checkbox {
+  cursor: pointer;
+}
+
+/* 优化链接样式 */
+.markdown-preview-view a.internal-link {
+  color: var(--link-color);
+  text-decoration: none;
+  border-bottom: 1px solid var(--link-color);
+  transition: all 0.2s ease;
+}
+
+.markdown-preview-view a.internal-link:hover {
+  background-color: var(--link-color);
+  color: var(--text-on-accent);
+}
+
+/* 优化标签样式 */
+.markdown-preview-view .tag {
+  background-color: var(--tag-background);
+  color: var(--tag-color);
+  padding: 0.2em 0.5em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* 优化标题样式 */
+.markdown-preview-view h1 {
+  border-bottom: 2px solid var(--background-modifier-border);
+  padding-bottom: 0.3em;
+}
+
+.markdown-preview-view h2 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.3em;
+}
+
+/* 优化代码行内样式 */
+.markdown-preview-view code {
+  background-color: var(--code-background);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* 优化代码块样式 */
+.markdown-preview-view pre {
+  background-color: var(--code-background);
+  border-radius: 5px;
+  padding: 1em;
+  overflow-x: auto;
+}
+
+/* 优化列表样式 */
+.markdown-preview-view ul,
+.markdown-preview-view ol {
+  padding-left: 2em;
+}
+
+/* 优化分隔线样式 */
+.markdown-preview-view hr {
+  border: none;
+  border-top: 2px solid var(--background-modifier-border);
+  margin: 2em 0;
+}

@@ -1,0 +1,315 @@
+/* ============================================
+   Logseq 专家级自定义样式
+   知识管理大师专用主题
+   ============================================ */
+
+/* ========== 全局样式 ========== */
+:root {
+  --ls-primary-theme-color: #3b82f6;
+  --ls-secondary-theme-color: #8b5cf6;
+  --ls-tertiary-theme-color: #10b981;
+  --ls-wb-stroke-width: 2px;
+  --ls-border-radius: 8px;
+  --ls-page-inline-code-color: #e11d48;
+  --ls-page-inline-code-bg-color: #fef2f2;
+}
+
+/* ========== 页面和块样式 ========== */
+.ls-block {
+  margin: 0.5em 0;
+  padding: 0.5em;
+  border-radius: var(--ls-border-radius);
+  transition: background-color 0.2s ease;
+}
+
+.ls-block:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+.ls-block[data-refs-self] {
+  border-left: 3px solid var(--ls-primary-theme-color);
+  padding-left: 0.75em;
+}
+
+/* ========== 引用块样式 ========== */
+.block-ref {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.block-ref:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== 页面链接样式 ========== */
+.page-reference {
+  color: var(--ls-primary-theme-color);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.page-reference:hover {
+  border-bottom-color: var(--ls-primary-theme-color);
+  background-color: rgba(59, 130, 246, 0.1);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* ========== 标签样式 ========== */
+a.tag {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-block;
+  margin: 2px;
+  transition: transform 0.2s ease;
+}
+
+a.tag:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(245, 87, 108, 0.3);
+}
+
+/* ========== 待办事项样式 ========== */
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--ls-primary-theme-color);
+}
+
+.markdown-checkbox:checked + .block-content {
+  opacity: 0.6;
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+/* ========== 代码块样式 ========== */
+pre.code-editor {
+  background: #1e293b;
+  border-radius: var(--ls-border-radius);
+  padding: 1em;
+  overflow-x: auto;
+  border-left: 4px solid var(--ls-primary-theme-color);
+}
+
+code {
+  background-color: var(--ls-page-inline-code-bg-color);
+  color: var(--ls-page-inline-code-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 0.9em;
+}
+
+/* ========== 标题样式 ========== */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 2em;
+  border-bottom: 3px solid var(--ls-primary-theme-color);
+  padding-bottom: 0.3em;
+}
+
+h2 {
+  font-size: 1.5em;
+  border-bottom: 2px solid var(--ls-secondary-theme-color);
+  padding-bottom: 0.2em;
+}
+
+h3 {
+  font-size: 1.25em;
+  color: var(--ls-primary-theme-color);
+}
+
+/* ========== 侧边栏样式 ========== */
+#left-sidebar {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border-right: 1px solid #e2e8f0;
+}
+
+.sidebar-item {
+  padding: 0.75em 1em;
+  border-radius: var(--ls-border-radius);
+  transition: all 0.2s ease;
+  margin: 0.25em 0;
+}
+
+.sidebar-item:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+  transform: translateX(4px);
+}
+
+/* ========== 搜索框样式 ========== */
+.search-input {
+  border-radius: var(--ls-border-radius);
+  border: 2px solid #e2e8f0;
+  padding: 0.75em;
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: var(--ls-primary-theme-color);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  outline: none;
+}
+
+/* ========== 时间戳样式 ========== */
+.timestamp {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+/* ========== 高亮样式 ========== */
+mark {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+/* ========== 引用样式 ========== */
+blockquote {
+  border-left: 4px solid var(--ls-primary-theme-color);
+  padding-left: 1em;
+  margin-left: 0;
+  color: #64748b;
+  font-style: italic;
+  background-color: rgba(59, 130, 246, 0.05);
+  padding: 0.75em 1em;
+  border-radius: var(--ls-border-radius);
+}
+
+/* ========== 表格样式 ========== */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  border-radius: var(--ls-border-radius);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+th {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 0.75em;
+  text-align: left;
+  font-weight: 600;
+}
+
+td {
+  padding: 0.75em;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* ========== 滚动条样式 ========== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* ========== 选中文本样式 ========== */
+::selection {
+  background-color: rgba(59, 130, 246, 0.3);
+  color: inherit;
+}
+
+/* ========== 动画效果 ========== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ls-block {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 768px) {
+  .ls-block {
+    padding: 0.75em;
+  }
+  
+  h1 {
+    font-size: 1.75em;
+  }
+  
+  h2 {
+    font-size: 1.35em;
+  }
+}
+
+/* ========== 打印样式 ========== */
+@media print {
+  .sidebar-item,
+  #left-sidebar {
+    display: none;
+  }
+  
+  .ls-block {
+    page-break-inside: avoid;
+  }
+}
+
+/* ========== 深色模式支持 ========== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ls-page-inline-code-color: #fda4af;
+    --ls-page-inline-code-bg-color: #7f1d1d;
+  }
+  
+  code {
+    background-color: var(--ls-page-inline-code-bg-color);
+    color: var(--ls-page-inline-code-color);
+  }
+  
+  blockquote {
+    background-color: rgba(59, 130, 246, 0.15);
+  }
+}

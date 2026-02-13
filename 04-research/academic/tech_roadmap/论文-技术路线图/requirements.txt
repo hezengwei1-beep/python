@@ -1,0 +1,15 @@
+# HTML格式转换工具依赖包
+
+# PDF转换（必需）
+weasyprint>=60.0
+
+# PNG转换（可选，需要Chrome浏览器）
+selenium>=4.0.0
+
+# 图片处理（可选）
+Pillow>=10.0.0
+
+# 如果使用ChromeDriver，还需要安装：
+# macOS: brew install chromedriver
+# Linux: 下载ChromeDriver并添加到PATH
+# Windows: 下载ChromeDriver并添加到PATH
